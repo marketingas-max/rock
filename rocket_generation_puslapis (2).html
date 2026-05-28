@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="lt" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rocket Generation — Nacionalinė praktinė STEAM programa merginoms</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            orange: '#f68b52',
+                            orangeDark: '#e0733a',
+                            orangeLight: '#fff2eb',
+                            spaceDark: '#0b0f19',
+                            spaceGray: '#161d30',
+                            slate: '#1e293b'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Custom fine-tuning and animations */
+        .glow-orange {
+            box-shadow: 0 0 40px -5px rgba(246, 139, 82, 0.3);
+        }
+        .text-glow {
+            text-shadow: 0 0 20px rgba(246, 139, 82, 0.4);
+        }
+        .star {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            animation: pulse 3s infinite ease-in-out;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 0.2; transform: scale(0.8); }
+            50% { opacity: 0.8; transform: scale(1.2); }
+        }
+    </style>
+</head>
+<body class="bg-[#080b11] text-slate-100 font-sans antialiased overflow-x-hidden">
+
+    <!-- Žvaigždėtas fonas Hero sekcijai -->
+    <div id="starfield" class="absolute inset-0 pointer-events-none overflow-hidden z-0 h-[900px]"></div>
+
+    <!-- 1. NAVIGACIJA -->
+    <nav class="sticky top-0 z-50 bg-[#080b11]/80 backdrop-blur-md border-b border-white/10 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logotipas išlaikytas pagal vartotojo paveikslėlį -->
+                <a href="#" class="flex items-center space-x-3 group">
+                    <div class="w-12 h-12 flex-shrink-0 relative transition-transform duration-500 group-hover:rotate-12">
+                        <svg viewBox="0 0 500 500" class="w-full h-full">
+                            <!-- Orange background circle -->
+                            <circle cx="250" cy="250" r="230" fill="#f68b52" />
+                            <!-- White outer ring -->
+                            <circle cx="250" cy="250" r="212" fill="none" stroke="white" stroke-width="10" />
+                            <!-- White inner ring -->
+                            <circle cx="250" cy="250" r="196" fill="none" stroke="white" stroke-width="4" />
+                            <!-- Circular Text Path -->
+                            <path id="logoTextPath" d="M 100,250 A 150,150 0 1,1 400,250" fill="none" />
+                            <!-- Rocket -->
+                            <g transform="translate(0, -10)">
+                                <!-- Flame -->
+                                <path d="M 220,340 C 210,380 230,400 250,380 C 270,400 290,380 280,340 C 270,355 260,355 250,348 C 240,355 230,355 220,340 Z" fill="white" opacity="0.9" />
+                                <path d="M 235,345 C 230,365 240,375 250,365 C 260,375 270,365 265,345 C 260,352 255,352 250,348 C 245,352 240,352 235,345 Z" fill="#f68b52" />
+                                <!-- Left wing -->
+                                <path d="M 220,270 C 185,290 180,320 180,335 C 205,335 220,315 220,295" fill="white" />
+                                <!-- Right wing -->
+                                <path d="M 280,270 C 315,290 320,320 320,335 C 295,335 280,315 280,295" fill="white" />
+                                <!-- Main Body -->
+                                <path d="M 250,120 C 275,185 285,245 285,310 L 215,310 C 215,245 225,185 250,120 Z" fill="white" />
+                                <!-- Window -->
+                                <circle cx="250" cy="205" r="18" fill="#f68b52" />
+                                <!-- Fin details -->
+                                <path d="M 250,285 L 250,310" stroke="#f68b52" stroke-width="6" stroke-linecap="round" />
+                            </g>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-display font-black text-lg tracking-wider text-white leading-none">ROCKET</span>
+                        <span class="font-display font-bold text-xs tracking-[0.22em] text-brand-orange leading-none mt-1">GENERATION</span>
+                    </div>
+                </a>
+
+                <!-- Navigacijos Nuorodos (Desktop) -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#apie" class="text-sm font-medium text-slate-300 hover:text-brand-orange transition-colors">Apie Programą</a>
+                    <a href="#moduliai" class="text-sm font-medium text-slate-300 hover:text-brand-orange transition-colors">Moduliai</a>
+                    <a href="#kryptys" class="text-sm font-medium text-slate-300 hover:text-brand-orange transition-colors">STEAM Kryptys</a>
+                    <a href="#etapai" class="text-sm font-medium text-slate-300 hover:text-brand-orange transition-colors">Etapai</a>
+                    <a href="#parama" class="text-sm font-medium text-slate-300 hover:text-brand-orange transition-colors">Rėmimas & Vertė</a>
+                </div>
+
+                <!-- Kontaktai / Veiksmo mygtukas -->
+                <div class="hidden md:block">
+                    <a href="#kontaktai" class="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-brand-orange hover:bg-brand-orangeDark text-white font-semibold text-sm transition-all duration-300 shadow-lg shadow-brand-orange/20 hover:scale-[1.03]">
+                        Susisiekti dėl partnerystės
+                    </a>
+                </div>
+
+                <!-- Mobilusis Meniu Mygtukas -->
+                <div class="md:hidden">
+                    <button id="mobileMenuBtn" class="text-slate-300 hover:text-white focus:outline-none p-2" aria-label="Meniu">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path id="menuIcon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobilusis Meniu Sąrašas -->
+        <div id="mobileMenu" class="hidden md:hidden bg-brand-spaceDark/95 border-b border-white/10 px-4 pt-2 pb-6 space-y-3">
+            <a href="#apie" class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:bg-brand-spaceGray hover:text-white">Apie Programą</a>
+            <a href="#moduliai" class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:bg-brand-spaceGray hover:text-white">Moduliai</a>
+            <a href="#kryptys" class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:bg-brand-spaceGray hover:text-white">STEAM Kryptys</a>
+            <a href="#etapai" class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:bg-brand-spaceGray hover:text-white">Etapai</a>
+            <a href="#parama" class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:bg-brand-spaceGray hover:text-white">Rėmimas & Vertė</a>
+            <a href="#kontaktai" class="block text-center w-full px-3 py-3 mt-4 rounded-full bg-brand-orange text-white font-semibold text-sm">Susisiekti dėl partnerystės</a>
+        </div>
+    </nav>
+
+    <!-- 2. HERO SEKCIJA -->
+    <header class="relative pt-12 pb-20 md:py-32 z-10 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Kairė pusė: Tekstas -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center space-x-2 bg-brand-orange/10 border border-brand-orange/30 px-4 py-1.5 rounded-full">
+                        <span class="w-2 h-2 rounded-full bg-brand-orange animate-ping"></span>
+                        <span class="text-xs font-semibold text-brand-orange tracking-wider uppercase">Nacionalinė praktinė STEAM programa</span>
+                    </div>
+                    
+                    <h1 class="font-display font-extrabold text-4xl sm:text-5xl md:text-6xl text-white leading-[1.1]">
+                        Įgaliname naujos kartos merginas <span class="text-brand-orange text-glow">STEAM</span> srityse
+                    </h1>
+                    
+                    <p class="text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
+                        7 mėnesių praktinė kelionė 13–17 metų merginoms iš visos Lietuvos, orientuota į regionų gyventojas, siekiant atskleisti jų kūrybinį, technologinį ir lyderystės potencialą.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+                        <a href="#parama" class="w-full sm:w-auto px-8 py-4 rounded-full bg-brand-orange hover:bg-brand-orangeDark text-white font-bold text-base transition-all duration-300 shadow-xl shadow-brand-orange/30 hover:scale-[1.02] text-center">
+                            Prisijungti kaip Partneriui
+                        </a>
+                        <a href="#apie" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white/5 hover:bg-white/10 text-white font-bold text-base transition-all duration-300 border border-white/10 hover:border-white/20 text-center">
+                            Sužinoti daugiau
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Dešinė pusė: Didelis iliustracinis logotipas su animacija -->
+                <div class="lg:col-span-5 flex justify-center lg:justify-end">
+                    <div class="relative w-72 h-72 sm:w-96 sm:h-96 glow-orange rounded-full bg-[#111624]/30 backdrop-blur-sm border border-white/5 p-6 flex items-center justify-center">
+                        <!-- Orbiting particles effect -->
+                        <div class="absolute inset-0 border border-dashed border-brand-orange/20 rounded-full animate-[spin_60s_linear_infinite]"></div>
+                        <div class="absolute inset-8 border border-dashed border-white/5 rounded-full animate-[spin_40s_linear_infinite_reverse]"></div>
+                        
+                        <!-- High Fidelity Logo Component (Nekeistas) -->
+                        <svg viewBox="0 0 500 500" class="w-full h-full drop-shadow-2xl">
+                            <!-- Orange background circle with subtle gradient -->
+                            <defs>
+                                <radialGradient id="orangeGrad" cx="50%" cy="50%" r="50%">
+                                    <stop offset="0%" stop-color="#ff9e6b" />
+                                    <stop offset="100%" stop-color="#f68b52" />
+                                </radialGradient>
+                            </defs>
+                            <circle cx="250" cy="250" r="230" fill="url(#orangeGrad)" />
+                            
+                            <!-- White outer rings -->
+                            <circle cx="250" cy="250" r="212" fill="none" stroke="white" stroke-width="12" />
+                            <circle cx="250" cy="250" r="196" fill="none" stroke="white" stroke-width="4" />
+                            
+                            <!-- Circular Text matching logo style -->
+                            <path id="curvePath" d="M 85,250 A 165,165 0 1,1 415,250" fill="none" />
+                            <text font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="34" fill="white" letter-spacing="9">
+                                <textPath href="#curvePath" startOffset="50%" text-anchor="middle">ROCKET GENERATION</textPath>
+                            </text>
+
+                            <!-- Rocket and Smoke Elements -->
+                            <g class="animate-[bounce_4s_infinite_ease-in-out]">
+                                <!-- Main white smoke plume -->
+                                <path d="M 205,335 C 190,380 230,410 250,390 C 270,410 310,380 295,335 C 285,355 270,355 250,348 C 230,355 215,355 205,335 Z" fill="white" opacity="0.95" />
+                                <path d="M 225,345 C 215,365 235,385 250,370 C 265,385 285,365 275,345 C 268,352 260,352 250,348 C 240,352 232,352 225,345 Z" fill="#e0733a" />
+                                
+                                <!-- Aerodynamic Wings -->
+                                <path d="M 220,270 C 180,290 175,325 175,340 C 205,340 220,315 220,295" fill="white" />
+                                <path d="M 280,270 C 320,290 325,325 325,340 C 295,340 280,315 280,295" fill="white" />
+                                
+                                <!-- Rocket Fuselage -->
+                                <path d="M 250,110 C 278,180 288,240 288,310 L 212,310 C 212,240 222,180 250,110 Z" fill="white" />
+                                
+                                <!-- Cabin Window -->
+                                <circle cx="250" cy="200" r="20" fill="#f68b52" />
+                                <circle cx="255" cy="195" r="6" fill="white" opacity="0.4" />
+                                
+                                <!-- Central stabilizing fin -->
+                                <path d="M 250,285 L 250,310" stroke="#f68b52" stroke-width="6" stroke-linecap="round" />
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 3. PROGRAMOS MASTAS IR SKAIČIAI -->
+    <section class="relative z-20 -mt-8 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="bg-brand-spaceGray/90 border border-white/10 rounded-3xl p-8 sm:p-12 backdrop-blur-xl shadow-2xl">
+                <div class="text-center max-w-3xl mx-auto mb-10">
+                    <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-white">Programos mastas ir skaičiai</h2>
+                    <p class="text-slate-400 mt-2">Numatomas programos poveikis ir geografinė aprėptis pirmaisiais programos metais.</p>
+                </div>
+
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12 divide-y lg:divide-y-0 lg:divide-x divide-white/10">
+                    <!-- Stat 1 -->
+                    <div class="text-center pt-6 lg:pt-0">
+                        <div class="text-4xl sm:text-5xl font-display font-black text-brand-orange tracking-tight">200</div>
+                        <p class="text-sm font-semibold uppercase tracking-wider text-slate-300 mt-2">Dalyvių</p>
+                        <p class="text-xs text-slate-400 mt-1">13–17 metų merginos</p>
+                    </div>
+                    <!-- Stat 2 -->
+                    <div class="text-center pt-6 lg:pt-0">
+                        <div class="text-4xl sm:text-5xl font-display font-black text-brand-orange tracking-tight">20</div>
+                        <p class="text-sm font-semibold uppercase tracking-wider text-slate-300 mt-2">Komandų</p>
+                        <p class="text-xs text-slate-400 mt-1">Praktiniai komandiniai darbai</p>
+                    </div>
+                    <!-- Stat 3 -->
+                    <div class="text-center pt-6 lg:pt-0">
+                        <div class="text-4xl sm:text-5xl font-display font-black text-brand-orange tracking-tight">10</div>
+                        <p class="text-sm font-semibold uppercase tracking-wider text-slate-300 mt-2">STEAM centrų</p>
+                        <p class="text-xs text-slate-400 mt-1">Visuose Lietuvos regionuose</p>
+                    </div>
+                    <!-- Stat 4 -->
+                    <div class="text-center pt-6 lg:pt-0">
+                        <div class="text-4xl sm:text-5xl font-display font-black text-brand-orange tracking-tight">10-15</div>
+                        <p class="text-sm font-semibold uppercase tracking-wider text-slate-300 mt-2">Partnerių</p>
+                        <p class="text-xs text-slate-400 mt-1">Technologijų ir pramonės įmonės</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. PROGRAMOS TIKSLAS IR KONTEKSTAS -->
+    <section id="apie" class="py-20 md:py-32 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                
+                <!-- Kairė pusė: Konteksto ir kūrėjų informacija -->
+                <div class="space-y-6">
+                    <div class="inline-flex items-center space-x-2 bg-white/5 border border-white/10 px-3 py-1 rounded-full">
+                        <span class="text-xs font-semibold text-brand-orange uppercase tracking-wider">Iniciatyva</span>
+                    </div>
+                    
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white leading-snug">
+                        Sujungiame švietimą su realiais verslo ir visuomenės iššūkiais
+                    </h2>
+                    
+                    <p class="text-slate-300">
+                        <strong>WoW University</strong> rengia nacionalinę praktinę STEAM (Science, Tech, Engineering, Art, Mathematics) programą, kurios epicentru tampa visapusiškas lyderystės, verslumo, pilietiškų technologijų, bendruomenės ir mentorystės derinys.
+                    </p>
+                    
+                    <p class="text-slate-400">
+                        Programa yra įgyvendinama visuose <strong>10 STEAM+</strong> (STEAM centruose gimnazijose, licėjuose, kolegijose ir kt.) atviros prieigos centruose Lietuvoje, apimančiuose moderniausias skirtingas temines laboratorijas.
+                    </p>
+
+                    <div class="bg-brand-spaceGray/50 border border-white/5 rounded-2xl p-6 flex items-start space-x-4">
+                        <div class="p-3 bg-brand-orange/10 rounded-xl text-brand-orange mt-1">
+                            <i class="fa-solid fa-users-viewfinder text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-white text-base">Kam skirta?</h4>
+                            <p class="text-sm text-slate-300 mt-1">13-17 metų merginoms iš visos Lietuvos, ypatingą prioritetą teikiant regionų gyventojoms, siekiant atskleisti jų prigimtinius talentus.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dešinė pusė: Tikslas ir Uždaviniai (Kortelės) -->
+                <div class="space-y-8">
+                    <div class="bg-gradient-to-r from-brand-orange/20 to-transparent border-l-4 border-brand-orange p-8 rounded-r-2xl bg-brand-spaceGray/30">
+                        <h3 class="font-display font-extrabold text-xl text-white">Pagrindinis Tikslas</h3>
+                        <p class="text-lg text-slate-200 mt-2 font-medium">
+                            Įgalinti naujos kartos merginas Lietuvoje drąsiai rinktis, kurti ir vadovauti ateities technologinėse bei mokslinėse STEAM srityse.
+                        </p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <h4 class="text-xs font-bold uppercase text-brand-orange tracking-wider">Uždaviniai</h4>
+                        
+                        <!-- Uždavinys 1 -->
+                        <div class="flex items-center space-x-4 p-4 rounded-xl hover:bg-white/5 transition-colors border border-transparent hover:border-white/5">
+                            <div class="w-10 h-10 rounded-full bg-brand-orange/10 flex items-center justify-center text-brand-orange flex-shrink-0">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            </div>
+                            <span class="text-slate-200 font-medium">Įkvėpti merginas per realias ir tiesiogines STEAM patirtis.</span>
+                        </div>
+                        <!-- Uždavinys 2 -->
+                        <div class="flex items-center space-x-4 p-4 rounded-xl hover:bg-white/5 transition-colors border border-transparent hover:border-white/5">
+                            <div class="w-10 h-10 rounded-full bg-brand-orange/10 flex items-center justify-center text-brand-orange flex-shrink-0">
+                                <i class="fa-solid fa-brain"></i>
+                            </div>
+                            <span class="text-slate-200 font-medium">Ugdyti technologinius, lyderystės ir problemų sprendimo įgūdžius.</span>
+                        </div>
+                        <!-- Uždavinys 3 -->
+                        <div class="flex items-center space-x-4 p-4 rounded-xl hover:bg-white/5 transition-colors border border-transparent hover:border-white/5">
+                            <div class="w-10 h-10 rounded-full bg-brand-orange/10 flex items-center justify-center text-brand-orange flex-shrink-0">
+                                <i class="fa-solid fa-people-group"></i>
+                            </div>
+                            <span class="text-slate-200 font-medium">Sukurti tvarią, palaikančią nacionalinę merginų bendruomenę.</span>
+                        </div>
+                        <!-- Uždavinys 4 -->
+                        <div class="flex items-center space-x-4 p-4 rounded-xl hover:bg-white/5 transition-colors border border-transparent hover:border-white/5">
+                            <div class="w-10 h-10 rounded-full bg-brand-orange/10 flex items-center justify-center text-brand-orange flex-shrink-0">
+                                <i class="fa-solid fa-briefcase"></i>
+                            </div>
+                            <span class="text-slate-200 font-medium">Sujungti švietimą su realiais verslo ir visuomenės iššūkiais.</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. PROGRAMOS MODULIAI (Nauja sekcija iš PPTX) -->
+    <section id="moduliai" class="py-20 md:py-32 bg-brand-spaceGray/20 border-t border-white/5 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="text-xs font-bold text-brand-orange uppercase tracking-wider bg-brand-orange/10 border border-brand-orange/30 px-3 py-1 rounded-full">Kompleksinis ugdymas</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-3">Programos etapai ir moduliai</h2>
+                <p class="text-slate-400">Teorinis ir emocinis pasirengimas, suteikiantis pamatą praktinėms inovacijoms.</p>
+                <div class="w-20 h-1 bg-brand-orange mx-auto rounded-full mt-2"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+                <!-- Modulis 1 -->
+                <div class="bg-brand-spaceGray/40 border border-white/10 rounded-2xl p-6 hover:border-brand-orange/50 transition-all duration-300 relative group flex flex-col justify-between">
+                    <div>
+                        <div class="text-xs font-bold text-brand-orange uppercase tracking-widest mb-4">1 Modulis</div>
+                        <h3 class="font-display font-extrabold text-lg text-white mb-3">Lyderystė</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">Savivertės stiprinimas, viešasis kalbėjimas, komandinis darbas ir drąsa imtis atsakomybės už pokyčius.</p>
+                    </div>
+                    <div class="mt-6 text-brand-orange/30 group-hover:text-brand-orange/80 transition-colors text-right text-2xl">
+                        <i class="fa-solid fa-crown"></i>
+                    </div>
+                </div>
+
+                <!-- Modulis 2 -->
+                <div class="bg-brand-spaceGray/40 border border-white/10 rounded-2xl p-6 hover:border-brand-orange/50 transition-all duration-300 relative group flex flex-col justify-between">
+                    <div>
+                        <div class="text-xs font-bold text-brand-orange uppercase tracking-widest mb-4">2 Modulis</div>
+                        <h3 class="font-display font-extrabold text-lg text-white mb-3">Antreprenerystė</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">Nuo idėjos iki pirmojo prototipo, verslo modelio supratimas bei vertės kūrimas auditorijai.</p>
+                    </div>
+                    <div class="mt-6 text-brand-orange/30 group-hover:text-brand-orange/80 transition-colors text-right text-2xl">
+                        <i class="fa-solid fa-lightbulb"></i>
+                    </div>
+                </div>
+
+                <!-- Modulis 3 -->
+                <div class="bg-brand-spaceGray/40 border border-white/10 rounded-2xl p-6 hover:border-brand-orange/50 transition-all duration-300 relative group flex flex-col justify-between">
+                    <div>
+                        <div class="text-xs font-bold text-brand-orange uppercase tracking-widest mb-4">3 Modulis</div>
+                        <h3 class="font-display font-extrabold text-lg text-white mb-3">Bendruomeniškumas</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">Pilietiškumas, bendradarbiavimas ir socialinis technologijų poveikis vietos bei globaliu mastu.</p>
+                    </div>
+                    <div class="mt-6 text-brand-orange/30 group-hover:text-brand-orange/80 transition-colors text-right text-2xl">
+                        <i class="fa-solid fa-handshake"></i>
+                    </div>
+                </div>
+
+                <!-- Modulis 4 -->
+                <div class="bg-brand-spaceGray/40 border border-white/10 rounded-2xl p-6 hover:border-brand-orange/50 transition-all duration-300 relative group flex flex-col justify-between">
+                    <div>
+                        <div class="text-xs font-bold text-brand-orange uppercase tracking-widest mb-4">4 Modulis</div>
+                        <h3 class="font-display font-extrabold text-lg text-white mb-3">Emocinis atsparumas</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">Streso valdymas, konstruktyvus klaidų priėmimas bei emocinio intelekto pagrindai technologijų kelyje.</p>
+                    </div>
+                    <div class="mt-6 text-brand-orange/30 group-hover:text-brand-orange/80 transition-colors text-right text-2xl">
+                        <i class="fa-solid fa-heart-pulse"></i>
+                    </div>
+                </div>
+
+                <!-- Modulis 5 -->
+                <div class="bg-brand-spaceGray/40 border border-white/10 rounded-2xl p-6 hover:border-brand-orange/50 transition-all duration-300 relative group flex flex-col justify-between">
+                    <div>
+                        <div class="text-xs font-bold text-brand-orange uppercase tracking-widest mb-4">5 Modulis</div>
+                        <h3 class="font-display font-extrabold text-lg text-white mb-3">Inovacijos</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">Kūrybiškas mąstymas, naujausių technologijų sintezė ir ateities sprendimų vizualizavimas.</p>
+                    </div>
+                    <div class="mt-6 text-brand-orange/30 group-hover:text-brand-orange/80 transition-colors text-right text-2xl">
+                        <i class="fa-solid fa-rocket"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. PROGRAMOS TURINIO KRYPTYS -->
+    <section id="kryptys" class="py-20 md:py-32 bg-brand-spaceGray/30 border-y border-white/5 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">Pagrindinės Rocket Generation turinio kryptys</h2>
+                <p class="text-slate-400">Praktinės STEAM sritys, kuriose susitinka mokslas, technologijos ir kūryba.</p>
+                <div class="w-20 h-1 bg-brand-orange mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Kryptis 1 -->
+                <div class="bg-brand-spaceDark/60 border border-white/10 rounded-2xl p-8 hover:border-brand-orange/40 transition-all duration-300 group hover:translate-y-[-4px] shadow-lg">
+                    <div class="w-12 h-12 rounded-xl bg-brand-orange/10 text-brand-orange flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-microchip text-2xl"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">Dirbtinis intelektas ir kūrybiškumas</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">Generatyvinio DI pritaikymas, neuroniniai tinklai, etika ir kūrybiniai procesai ateities sprendimų paieškai.</p>
+                </div>
+
+                <!-- Kryptis 2 -->
+                <div class="bg-brand-spaceDark/60 border border-white/10 rounded-2xl p-8 hover:border-brand-orange/40 transition-all duration-300 group hover:translate-y-[-4px] shadow-lg">
+                    <div class="w-12 h-12 rounded-xl bg-brand-orange/10 text-brand-orange flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-photo-film text-2xl"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">Kūrybinės industrijos ir skaitmeninė medija</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">Skaitmeninis dizainas, UI/UX, video ir garso turinio inžinerija bei vizualinė komunikacija naujos kartos medijose.</p>
+                </div>
+
+                <!-- Kryptis 3 -->
+                <div class="bg-brand-spaceDark/60 border border-white/10 rounded-2xl p-8 hover:border-brand-orange/40 transition-all duration-300 group hover:translate-y-[-4px] shadow-lg">
+                    <div class="w-12 h-12 rounded-xl bg-brand-orange/10 text-brand-orange flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-user-shield text-2xl"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">Kibernetinis saugumas</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">Saugumas skaitmeniniame pasaulyje, kritinio mąstymo ugdymas, asmens duomenų apsauga ir saugumo etika.</p>
+                </div>
+
+                <!-- Kryptis 4 -->
+                <div class="bg-brand-spaceDark/60 border border-white/10 rounded-2xl p-8 hover:border-brand-orange/40 transition-all duration-300 group hover:translate-y-[-4px] shadow-lg">
+                    <div class="w-12 h-12 rounded-xl bg-brand-orange/10 text-brand-orange flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-heart-pulse text-2xl"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">Sveikatos technologijos</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">Inovatyvios medicinos, sveikos gyvensenos sprendimai, skaitmeniniai sveikatos įrankiai bei bio-inžinerija.</p>
+                </div>
+
+                <!-- Kryptis 5 -->
+                <div class="bg-brand-spaceDark/60 border border-white/10 rounded-2xl p-8 hover:border-brand-orange/40 transition-all duration-300 group hover:translate-y-[-4px] shadow-lg">
+                    <div class="w-12 h-12 rounded-xl bg-brand-orange/10 text-brand-orange flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-code text-2xl"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">Programavimas su socialiniu poveikiu</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">Algoritmų kūrimas ir programinis kodas, sprendžiantis vietos bendruomenių, socialines ar aplinkosaugines problemas.</p>
+                </div>
+
+                <!-- Kryptis 6 -->
+                <div class="bg-brand-spaceDark/60 border border-white/10 rounded-2xl p-8 hover:border-brand-orange/40 transition-all duration-300 group hover:translate-y-[-4px] shadow-lg">
+                    <div class="w-12 h-12 rounded-xl bg-brand-orange/10 text-brand-orange flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-seedling text-2xl"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">Žalioji energetika ir klimato inovacijos</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">Tvarumo technologijos, atsinaujinantys šaltiniai ir inovacijos, orientuotos į klimato kaitos iššūkių sprendimą.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. PROJEKTO ETAPAI (Timeline atnaujintas iš PPTX) -->
+    <section id="etapai" class="py-20 md:py-32 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">Projekto etapai</h2>
+                <p class="text-slate-400">Nuosekliai sudarytas programos tvarkaraštis, garantuojantis įsitraukimą ir rezultatą.</p>
+                <div class="w-20 h-1 bg-brand-orange mx-auto rounded-full"></div>
+            </div>
+
+            <!-- Interaktyvus etapas / laiko juosta -->
+            <div class="relative border-l border-white/10 ml-4 md:ml-32 space-y-12">
+                
+                <!-- Etapas 1 -->
+                <div class="relative pl-8 md:pl-16 group">
+                    <div class="absolute -left-3.5 top-1.5 w-7 h-7 rounded-full bg-brand-orange border-4 border-[#080b11] group-hover:scale-125 transition-transform duration-300"></div>
+                    <div class="absolute -left-20 top-0.5 hidden md:block text-right w-16">
+                        <span class="text-xs font-bold uppercase text-brand-orange tracking-widest">01 Etapas</span>
+                    </div>
+                    <div class="bg-brand-spaceGray/40 border border-white/5 rounded-2xl p-6 md:p-8 hover:border-white/10 transition-all">
+                        <h3 class="font-display font-bold text-xl text-white mb-2">Įvadinis komandų formavimo renginys ir įkvėpimas</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">Merginų kelionės pradžia. Komandų formavimas, pirmieji kūrybiniai pratimai ir galingos sėkmės istorijos, įkvepiančios siekti daugiau.</p>
+                    </div>
+                </div>
+
+                <!-- Etapas 2 -->
+                <div class="relative pl-8 md:pl-16 group">
+                    <div class="absolute -left-3.5 top-1.5 w-7 h-7 rounded-full bg-slate-700 group-hover:bg-brand-orange border-4 border-[#080b11] group-hover:scale-125 transition-transform duration-300"></div>
+                    <div class="absolute -left-20 top-0.5 hidden md:block text-right w-16">
+                        <span class="text-xs font-bold uppercase text-slate-500 group-hover:text-brand-orange tracking-widest transition-colors">02 Etapas</span>
+                    </div>
+                    <div class="bg-brand-spaceGray/40 border border-white/5 rounded-2xl p-6 md:p-8 hover:border-white/10 transition-all">
+                        <h3 class="font-display font-bold text-xl text-white mb-2">Nuotolinis bei kontaktinis darbas paskaitose ir komandose</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">Pagrindinių žinių ir modulių įsisavinimas. Derinamos nuotolinės WoW University ekspertų paskaitos su aktyviu darbu merginų komandose.</p>
+                    </div>
+                </div>
+
+                <!-- Etapas 3 -->
+                <div class="relative pl-8 md:pl-16 group">
+                    <div class="absolute -left-3.5 top-1.5 w-7 h-7 rounded-full bg-slate-700 group-hover:bg-brand-orange border-4 border-[#080b11] group-hover:scale-125 transition-transform duration-300"></div>
+                    <div class="absolute -left-20 top-0.5 hidden md:block text-right w-16">
+                        <span class="text-xs font-bold uppercase text-slate-500 group-hover:text-brand-orange tracking-widest transition-colors">03 Etapas</span>
+                    </div>
+                    <div class="bg-brand-spaceGray/40 border border-white/5 rounded-2xl p-6 md:p-8 hover:border-white/10 transition-all">
+                        <h3 class="font-display font-bold text-xl text-white mb-2">Idėjų hackatono diena</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">Intensyvus, vienos dienos idėjų maratonas, kurio metu sprendžiami partnerių pateikti iššūkiai, generuojami ir kristalizuojami inovatyvūs sprendimai.</p>
+                    </div>
+                </div>
+
+                <!-- Etapas 4 -->
+                <div class="relative pl-8 md:pl-16 group">
+                    <div class="absolute -left-3.5 top-1.5 w-7 h-7 rounded-full bg-slate-700 group-hover:bg-brand-orange border-4 border-[#080b11] group-hover:scale-125 transition-transform duration-300"></div>
+                    <div class="absolute -left-20 top-0.5 hidden md:block text-right w-16">
+                        <span class="text-xs font-bold uppercase text-slate-500 group-hover:text-brand-orange tracking-widest transition-colors">04 Etapas</span>
+                    </div>
+                    <div class="bg-brand-spaceGray/40 border border-white/5 rounded-2xl p-6 md:p-8 hover:border-white/10 transition-all">
+                        <h3 class="font-display font-bold text-xl text-white mb-2">Praktinis darbas STEAM centruose (3,5 mėn.)</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">Ilgiausias ir giliausias programos etapas. Merginos dirba moderniose regioninių STEAM centrų laboratorijose, kurdamos fizinius ir skaitmeninius prototipus.</p>
+                    </div>
+                </div>
+
+                <!-- Etapas 5 -->
+                <div class="relative pl-8 md:pl-16 group">
+                    <div class="absolute -left-3.5 top-1.5 w-7 h-7 rounded-full bg-slate-700 group-hover:bg-brand-orange border-4 border-[#080b11] group-hover:scale-125 transition-transform duration-300"></div>
+                    <div class="absolute -left-20 top-0.5 hidden md:block text-right w-16">
+                        <span class="text-xs font-bold uppercase text-slate-500 group-hover:text-brand-orange tracking-widest transition-colors">05 Etapas</span>
+                    </div>
+                    <div class="bg-brand-spaceGray/40 border border-white/5 rounded-2xl p-6 md:p-8 hover:border-white/10 transition-all">
+                        <h3 class="font-display font-bold text-xl text-white mb-2">Pitch day</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">Prisistatymo menas. Komandos mokosi, kaip taisyklingai ir efektyviai pateikti bei „parduoti“ savo sukurtą inovacijos idėją investuotojams bei partneriams.</p>
+                    </div>
+                </div>
+
+                <!-- Etapas 6 -->
+                <div class="relative pl-8 md:pl-16 group">
+                    <div class="absolute -left-3.5 top-1.5 w-7 h-7 rounded-full bg-slate-700 group-hover:bg-brand-orange border-4 border-[#080b11] group-hover:scale-125 transition-transform duration-300"></div>
+                    <div class="absolute -left-20 top-0.5 hidden md:block text-right w-16">
+                        <span class="text-xs font-bold uppercase text-slate-500 group-hover:text-brand-orange tracking-widest transition-colors">06 Etapas</span>
+                    </div>
+                    <div class="bg-brand-spaceGray/40 border border-white/5 rounded-2xl p-6 md:p-8 hover:border-white/10 transition-all">
+                        <h3 class="font-display font-bold text-xl text-white mb-2">Uždaromasis renginys. Apdovanojimai</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">Programos kulminacija. Geriausių, inovatyviausių komandų idėjų apdovanojimai, partnerių bei mentorių įvertinimai ir diplomų įteikimas.</p>
+                    </div>
+                </div>
+
+                <!-- Etapas 7 -->
+                <div class="relative pl-8 md:pl-16 group">
+                    <div class="absolute -left-3.5 top-1.5 w-7 h-7 rounded-full bg-slate-700 group-hover:bg-brand-orange border-4 border-[#080b11] group-hover:scale-125 transition-transform duration-300"></div>
+                    <div class="absolute -left-20 top-0.5 hidden md:block text-right w-16">
+                        <span class="text-xs font-bold uppercase text-slate-500 group-hover:text-brand-orange tracking-widest transition-colors">07 Etapas</span>
+                    </div>
+                    <div class="bg-brand-spaceGray/40 border border-white/5 rounded-2xl p-6 md:p-8 hover:border-white/10 transition-all">
+                        <h3 class="font-display font-bold text-xl text-white mb-2">Alumnų tinklas ir tęstinumas (Big Sisters bendruomenė)</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">Tvarus poveikis. Programą pabaigusios merginos tampa kitos kartos dalyvių „didžiosiomis seserimis“ bei mentoreis, kurdamos nuolat augantį talentų tinklą.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. PARTNERIŲ VAIDMUO -->
+    <section class="py-20 md:py-32 bg-brand-spaceGray/20 border-t border-white/5 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <div class="inline-flex items-center space-x-2 bg-brand-orange/10 border border-brand-orange/30 px-3 py-1 rounded-full mb-6">
+                        <span class="text-xs font-bold text-brand-orange uppercase tracking-wider">Bendra vertė</span>
+                    </div>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mb-6">Aktyvi, ilgalaikė ir bendra verte paremta partnerystė</h2>
+                    <p class="text-slate-300 text-base mb-8 leading-relaxed">
+                        Mes tikime, kad tikrasis pokytis pasiekiamas, kai verslas, švietimas ir bendruomenė suremia pečius. Tapdami partneriu, jūs ne tik remiate projektą finansiškai – jūs tiesiogiai dalyvaujate ateities talentų formavime.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div class="flex items-start space-x-3">
+                            <i class="fa-solid fa-circle-check text-brand-orange mt-1"></i>
+                            <span class="text-sm text-slate-300 font-medium">Finansiškai prisidedate prie programos augimo</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fa-solid fa-circle-check text-brand-orange mt-1"></i>
+                            <span class="text-sm text-slate-300 font-medium">Teikiate realius verslo iššūkius</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fa-solid fa-circle-check text-brand-orange mt-1"></i>
+                            <span class="text-sm text-slate-300 font-medium">Dalyvaujate tiesioginėje mentorystėje</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fa-solid fa-circle-check text-brand-orange mt-1"></i>
+                            <span class="text-sm text-slate-300 font-medium">Prisidedate prie unikalaus turinio kūrimo</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-brand-spaceDark border border-white/10 rounded-3xl p-8 shadow-xl relative overflow-hidden">
+                    <div class="absolute -top-10 -right-10 w-40 h-40 bg-brand-orange/10 rounded-full blur-2xl"></div>
+                    <h3 class="font-display font-bold text-xl text-white mb-6">Supažindiname su karjeros galimybėmis</h3>
+                    
+                    <div class="space-y-6 relative z-10">
+                        <p class="text-sm text-slate-400">Verslo lyderiai atveria duris į modernias technologijų pramonės įmones, leisdami jaunoms merginoms iš regionų gyvai prisiliesti prie naujausių inovacijų ir suprasti, kokie karjeros keliai jų laukia.</p>
+                        
+                        <div class="p-4 rounded-xl bg-white/5 border border-white/5 space-y-3">
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs font-semibold text-brand-orange uppercase">Partnerystės poveikis (ESG)</span>
+                                <span class="text-xs text-slate-500">2026 m. tikslas</span>
+                            </div>
+                            <div class="w-full bg-slate-800 rounded-full h-2">
+                                <div class="bg-brand-orange h-2 rounded-full" style="width: 85%"></div>
+                            </div>
+                            <p class="text-xs text-slate-400">85% programos absolvenčių nurodo stipriai padidėjusį susidomėjimą karjera STEAM.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. PARAMOS PAKETAI VERSLUI -->
+    <section id="parama" class="py-20 md:py-32 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">Paramos paketai verslui</h2>
+                <p class="text-slate-400">Prisidėkite prie pokyčio kurdami vertę savo organizacijai, komandoms ir būsimiems talentams.</p>
+                <div class="w-20 h-1 bg-brand-orange mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-stretch">
+                <!-- Paketas 1 -->
+                <div class="bg-brand-spaceGray/30 border border-white/10 rounded-3xl p-8 sm:p-12 flex flex-col justify-between transition-all hover:border-white/20 relative">
+                    <div class="space-y-6">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Paramos Paketas 1</span>
+                                <h3 class="font-display font-extrabold text-2xl text-white mt-1">Parama projektui</h3>
+                            </div>
+                            <div class="px-3 py-1 bg-white/10 rounded-full text-xs font-semibold text-slate-300">Basic</div>
+                        </div>
+                        
+                        <p class="text-slate-400 text-sm">Skirta įmonėms, kurios nori prisidėti prie ateities talentų augimo, steigiant stipendijas vienai merginų komandai.</p>
+                        
+                        <div class="py-4 border-y border-white/5">
+                            <span class="text-3xl font-display font-black text-brand-orange">12 000 Eur</span>
+                            <span class="text-xs text-slate-500 block mt-1">Paramos vertė</span>
+                        </div>
+
+                        <ul class="space-y-3 pt-2">
+                            <li class="flex items-start space-x-3 text-sm text-slate-300">
+                                <i class="fa-solid fa-check text-brand-orange mt-1 flex-shrink-0"></i>
+                                <span>Partnerio logotipas „Rocket Generation“ projekto puslapyje</span>
+                            </li>
+                            <li class="flex items-start space-x-3 text-sm text-slate-300">
+                                <i class="fa-solid fa-check text-brand-orange mt-1 flex-shrink-0"></i>
+                                <span>Paminėjimas bendroje socialinės medijos komunikacijoje</span>
+                            </li>
+                            <li class="flex items-start space-x-3 text-sm text-slate-300">
+                                <i class="fa-solid fa-check text-brand-orange mt-1 flex-shrink-0"></i>
+                                <span>Paminėjimas gyvo renginio metu</span>
+                            </li>
+                            <li class="flex items-start space-x-3 text-sm text-slate-300">
+                                <i class="fa-solid fa-check text-brand-orange mt-1 flex-shrink-0"></i>
+                                <span>Teisė komunikuoti: „Remiame Rocket Generation – STEAM talentų programą“</span>
+                            </li>
+                            <li class="flex items-start space-x-3 text-sm text-slate-300">
+                                <i class="fa-solid fa-check text-brand-orange mt-1 flex-shrink-0"></i>
+                                <span>Įtraukimas į metinę rėmėjų padėką</span>
+                            </li>
+                            <li class="flex items-start space-x-3 text-sm text-slate-300 font-semibold text-brand-orange">
+                                <i class="fa-solid fa-shield-halved mt-1 flex-shrink-0"></i>
+                                <span>Impact Badge (Basic) – ženklas vidinei ir išorinei komunikacijai</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="pt-8">
+                        <a href="#kontaktai" onclick="selectPackage('Parama projektui (12 000 Eur)')" class="block w-full text-center py-4 rounded-xl bg-white/5 hover:bg-white/10 text-white font-bold transition-colors border border-white/10">
+                            Pasirinkti Šį Paketą
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Paketas 2 -->
+                <div class="bg-gradient-to-b from-[#182033] to-[#0f1524] border-2 border-brand-orange rounded-3xl p-8 sm:p-12 flex flex-col justify-between relative shadow-2xl">
+                    <div class="absolute -top-4 right-8 bg-brand-orange text-white text-xs font-extrabold uppercase tracking-widest px-4 py-1.5 rounded-full">
+                        Rekomenduojama (Strateginis)
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <span class="text-xs font-bold text-brand-orange uppercase tracking-widest">Paramos Paketas 2</span>
+                                <h3 class="font-display font-extrabold text-2xl text-white mt-1">Strateginis partneris</h3>
+                            </div>
+                            <div class="px-3 py-1 bg-brand-orange/20 rounded-full text-xs font-semibold text-brand-orange">Partner</div>
+                        </div>
+                        
+                        <p class="text-slate-300 text-sm">Skirta įmonėms, siekiančioms aktyvaus įsitraukimo, prisidedant prie vienos iš STEAM sričių projekto viduje turinio vystymo, reputacinės vertės ir tiesioginio ryšio su talentais kūrimo.</p>
+                        
+                        <div class="py-4 border-y border-white/10">
+                            <span class="text-3xl font-display font-black text-white">24 000 Eur</span>
+                            <span class="text-xs text-brand-orange block mt-1">Vardinės stipendijos „Rocket Generation powered by [Partneris]“</span>
+                        </div>
+
+                        <ul class="space-y-3 pt-2">
+                            <li class="flex items-start space-x-3 text-sm text-slate-200">
+                                <i class="fa-solid fa-circle-check text-brand-orange mt-1 flex-shrink-0"></i>
+                                <span>Partnerio logotipas Rocket Generation projekto puslapyje</span>
+                            </li>
+                            <li class="flex items-start space-x-3 text-sm text-slate-200">
+                                <i class="fa-solid fa-circle-check text-brand-orange mt-1 flex-shrink-0"></i>
+                                <span><strong>Partnerio realus iššūkis</strong> programoje (STEAM / technologinis / DI)</span>
+                            </li>
+                            <li class="flex items-start space-x-3 text-sm text-slate-200">
+                                <i class="fa-solid fa-circle-check text-brand-orange mt-1 flex-shrink-0"></i>
+                                <span>Individualizuotas komunikacijos ir PR planas</span>
+                            </li>
+                            <li class="flex items-start space-x-3 text-sm text-slate-200">
+                                <i class="fa-solid fa-circle-check text-brand-orange mt-1 flex-shrink-0"></i>
+                                <span>Galimybė įtraukti įmonės atstovus kaip mentorius / pranešėjus</span>
+                            </li>
+                            <li class="flex items-start space-x-3 text-sm text-slate-200">
+                                <i class="fa-solid fa-circle-check text-brand-orange mt-1 flex-shrink-0"></i>
+                                <span><strong>Ankstyvas susipažinimas</strong> su dalyvėmis, dalyvavimas atrankos procese</span>
+                            </li>
+                            <li class="flex items-start space-x-3 text-sm text-slate-200">
+                                <i class="fa-solid fa-circle-check text-brand-orange mt-1 flex-shrink-0"></i>
+                                <span>Impact ataskaitos išsami santrauka (KPI, pasiektos dalyvės, regionai)</span>
+                            </li>
+                            <li class="flex items-start space-x-3 text-sm text-slate-200">
+                                <i class="fa-solid fa-circle-check text-brand-orange mt-1 flex-shrink-0"></i>
+                                <span>Kvietimai į uždarus „Rocket Generation“ renginius</span>
+                            </li>
+                            <li class="flex items-start space-x-3 text-sm font-semibold text-brand-orange">
+                                <i class="fa-solid fa-award mt-1 flex-shrink-0 text-lg"></i>
+                                <span>Impact Badge (Partner) – naudojimui ESG ir employer branding komunikacijoje</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="pt-8">
+                        <a href="#kontaktai" onclick="selectPackage('Strateginis partneris (24 000 Eur)')" class="block w-full text-center py-4 rounded-xl bg-brand-orange hover:bg-brand-orangeDark text-white font-extrabold transition-all duration-300 shadow-lg shadow-brand-orange/30 hover:scale-[1.02]">
+                            Pasirinkti Šį Paketą
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. INTERAKTYVUS "IMPACT BADGE" GENERATORIUS -->
+    <section class="py-20 md:py-32 bg-brand-spaceGray/30 border-y border-white/5 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+                <!-- Kairė pusė: Generatoriaus aprašymas ir valdikliai -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="inline-flex items-center space-x-2 bg-brand-orange/10 border border-brand-orange/30 px-3 py-1 rounded-full">
+                        <span class="text-xs font-bold text-brand-orange uppercase tracking-wider">Išbandykite gyvai</span>
+                    </div>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">Kaip jūsų prekės ženklas atrodys su Impact ženkleliu?</h2>
+                    <p class="text-slate-300">
+                        Visi programos partneriai įgyja perteikiamą teisę naudoti oficialų <strong>Impact Badge</strong> skaitmeninį ženklelį savo svetainėse, LinkedIn komunikacijoje, ESG tvarumo ataskaitose bei karjeros (Employer Branding) skiltyse.
+                    </p>
+
+                    <div class="space-y-4 pt-4">
+                        <div>
+                            <label for="companyNameInput" class="block text-sm font-bold text-slate-300 mb-2">Įrašykite savo įmonės pavadinimą:</label>
+                            <input type="text" id="companyNameInput" value="Jūsų Įmonė" class="w-full px-4 py-3 bg-brand-spaceDark border border-white/15 rounded-xl text-white focus:outline-none focus:border-brand-orange focus:ring-1 focus:ring-brand-orange transition-all font-semibold">
+                        </div>
+
+                        <div class="flex items-center space-x-6">
+                            <span class="text-sm font-bold text-slate-300">Pasirinkite paramos lygį:</span>
+                            <div class="flex items-center space-x-4">
+                                <label class="inline-flex items-center cursor-pointer">
+                                    <input type="radio" name="badgeLevel" value="basic" checked class="form-radio text-brand-orange focus:ring-brand-orange bg-brand-spaceDark border-white/20 h-4 w-4">
+                                    <span class="ml-2 text-sm text-slate-300">Basic</span>
+                                </label>
+                                <label class="inline-flex items-center cursor-pointer">
+                                    <input type="radio" name="badgeLevel" value="partner" class="form-radio text-brand-orange focus:ring-brand-orange bg-brand-spaceDark border-white/20 h-4 w-4">
+                                    <span class="ml-2 text-sm text-slate-300">Partner</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dešinė pusė: Gyvas renderinimas -->
+                <div class="lg:col-span-6 flex flex-col items-center justify-center p-8 bg-brand-spaceDark border border-white/10 rounded-3xl relative overflow-hidden">
+                    <div class="absolute inset-0 bg-radial-gradient from-brand-orange/10 to-transparent pointer-events-none"></div>
+                    <span class="text-xs font-bold uppercase text-slate-500 mb-6 tracking-widest z-10">Gyva vizualizacija</span>
+
+                    <!-- Badge container rendering dynamic content -->
+                    <div id="badgePreviewContainer" class="relative w-80 h-80 z-10 flex items-center justify-center bg-[#0d1221] border border-brand-orange/20 rounded-2xl p-6 shadow-inner transition-transform duration-300 hover:scale-105">
+                        
+                        <!-- Dynamic Basic Badge representation using inline structured elements -->
+                        <div id="basicBadge" class="flex flex-col items-center text-center space-y-4">
+                            <div class="w-24 h-24 rounded-full bg-brand-orange flex items-center justify-center text-white relative">
+                                <svg viewBox="0 0 500 500" class="w-16 h-16">
+                                    <path d="M 250,110 C 278,180 288,240 288,310 L 212,310 C 212,240 222,180 250,110 Z" fill="white" />
+                                    <circle cx="250" cy="200" r="20" fill="#f68b52" />
+                                    <path d="M 220,270 C 180,290 175,325 175,340 C 205,340 220,315 220,295" fill="white" />
+                                    <path d="M 280,270 C 320,290 325,325 325,340 C 295,340 280,315 280,295" fill="white" />
+                                </svg>
+                            </div>
+                            <div class="space-y-1">
+                                <h4 id="badgeCompanyName" class="text-lg font-extrabold text-white tracking-wide uppercase">JŪSŲ ĮMONĖ</h4>
+                                <p class="text-[10px] text-slate-400 font-bold uppercase tracking-widest">Remia</p>
+                                <p class="text-xs text-brand-orange font-bold uppercase tracking-widest">ROCKET GENERATION</p>
+                                <p class="text-[9px] text-slate-500 mt-2">STEAM TALENTŲ PROGRAMA</p>
+                            </div>
+                            <span class="inline-block px-3 py-1 bg-white/5 rounded-full text-[9px] font-bold text-slate-400 border border-white/10 uppercase tracking-widest">Impact Badge (Basic)</span>
+                        </div>
+
+                        <!-- Dynamic Partner Badge (Initially Hidden) -->
+                        <div id="partnerBadge" class="hidden flex flex-col items-center text-center space-y-4">
+                            <div class="w-24 h-24 rounded-full bg-transparent border-4 border-dashed border-brand-orange flex items-center justify-center text-white relative">
+                                <div class="w-20 h-20 rounded-full bg-brand-orange flex items-center justify-center">
+                                    <svg viewBox="0 0 500 500" class="w-14 h-14 animate-pulse">
+                                        <path d="M 250,110 C 278,180 288,240 288,310 L 212,310 C 212,240 222,180 250,110 Z" fill="white" />
+                                        <circle cx="250" cy="200" r="20" fill="#f68b52" />
+                                        <path d="M 220,270 C 180,290 175,325 175,340 C 205,340 220,315 220,295" fill="white" />
+                                        <path d="M 280,270 C 320,290 325,325 325,340 C 295,340 280,315 280,295" fill="white" />
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="space-y-1">
+                                <h4 id="badgeCompanyNamePartner" class="text-lg font-extrabold text-white tracking-wide uppercase">JŪSŲ ĮMONĖ</h4>
+                                <p class="text-[10px] text-brand-orange font-bold uppercase tracking-widest">STRATEGINIS PARTNERIS</p>
+                                <p class="text-xs text-white font-black uppercase tracking-widest">ROCKET GENERATION</p>
+                                <p class="text-[9px] text-slate-400">POWERED BY INOVACIJA</p>
+                            </div>
+                            <span class="inline-block px-3 py-1 bg-brand-orange/20 rounded-full text-[9px] font-bold text-brand-orange border border-brand-orange/30 uppercase tracking-widest">Impact Badge (Partner)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 11. SUSISIEKIMO FORMA & REKVIZITAI (Su WoW University Vadovės Kontaktais) -->
+    <section id="kontaktai" class="py-20 md:py-32 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16">
+                
+                <!-- Kontaktai informacija -->
+                <div class="lg:col-span-5 space-y-8">
+                    <div>
+                        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">Sukurkime pokytį kartu</h2>
+                        <p class="text-slate-400 mt-4 leading-relaxed">
+                            Pasiruošę prisidėti prie mokslo ir technologijų ateities Lietuvoje kūrimo? Turite klausimų apie paramos modelį? Mūsų vadovė ir komanda pasiruošusi asmeniškai atsakyti ir suderinti bendradarbiavimo sąlygas.
+                        </p>
+                    </div>
+
+                    <!-- Asmens Kontaktinė Kortelė -->
+                    <div class="p-6 rounded-3xl bg-brand-spaceGray/50 border border-white/10 flex items-center space-x-4">
+                        <div class="w-16 h-16 rounded-full bg-brand-orange/20 flex-shrink-0 flex items-center justify-center border border-brand-orange/30">
+                            <i class="fa-solid fa-user-tie text-2xl text-brand-orange"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-lg text-white leading-tight">Inga Putna</h3>
+                            <p class="text-xs text-brand-orange font-medium uppercase tracking-wider">WoW University vadovė</p>
+                            <a href="tel:+37065280887" class="text-sm text-slate-300 hover:text-white transition-colors block mt-1">
+                                <i class="fa-solid fa-phone mr-1.5 text-xs text-brand-orange"></i>+370 652 80887
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-white/5 border border-white/10 rounded-xl flex items-center justify-center text-brand-orange">
+                                <i class="fa-solid fa-envelope text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold uppercase text-slate-400">El. Paštas Partnerystei</h4>
+                                <a href="mailto:partneryste@wowuniversity.org" class="text-base font-bold text-white hover:text-brand-orange transition-colors">partneryste@wowuniversity.org</a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-white/5 border border-white/10 rounded-xl flex items-center justify-center text-brand-orange">
+                                <i class="fa-solid fa-globe text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold uppercase text-slate-400">Iniciatyvos Organizatorius</h4>
+                                <a href="https://wowuniversity.org" target="_blank" class="text-base font-bold text-white hover:text-brand-orange transition-colors">WoW University</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-[#0e1424] border border-white/5 space-y-3">
+                        <span class="text-xs font-bold text-brand-orange uppercase">Visuomeninė parama</span>
+                        <p class="text-xs text-slate-400 leading-relaxed">WoW University yra ne pelno siekianti organizacija, tad visos sukauptos lėšos yra skiriamos tiesioginėms programos vykdymo, priemonių, laboratorijų nuomos bei transporto regionų merginoms padengimui.</p>
+                    </div>
+                </div>
+
+                <!-- Forma -->
+                <div class="lg:col-span-7">
+                    <div class="bg-brand-spaceGray/30 border border-white/10 rounded-3xl p-8 sm:p-12 relative">
+                        
+                        <!-- Success message state (hidden by default) -->
+                        <div id="contactSuccessState" class="hidden absolute inset-0 bg-brand-spaceDark/95 rounded-3xl flex flex-col items-center justify-center text-center p-8 z-20 space-y-4">
+                            <div class="w-20 h-20 rounded-full bg-brand-orange/10 flex items-center justify-center text-brand-orange animate-bounce">
+                                <i class="fa-solid fa-paper-plane text-3xl"></i>
+                            </div>
+                            <h3 class="font-display font-extrabold text-2xl text-white">Pranešimas išsiųstas!</h3>
+                            <p class="text-sm text-slate-400 max-w-sm">Dėkojame už jūsų susidomėjimą „Rocket Generation“. Mūsų komanda susisieks su jumis artimiausiu metu nurodytu el. paštu.</p>
+                            <button onclick="resetContactForm()" class="px-6 py-2 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 text-xs text-slate-300 font-bold uppercase tracking-wider">Siųsti naują pranešimą</button>
+                        </div>
+
+                        <form id="contactForm" class="space-y-6">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="contactName" class="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Vardas Pavardė</label>
+                                    <input type="text" id="contactName" required placeholder="Jūsų vardas" class="w-full px-4 py-3 bg-brand-spaceDark border border-white/10 rounded-xl text-white focus:outline-none focus:border-brand-orange transition-colors">
+                                </div>
+                                <div>
+                                    <label for="contactCompany" class="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Įmonė</label>
+                                    <input type="text" id="contactCompany" required placeholder="Įmonės pavadinimas" class="w-full px-4 py-3 bg-brand-spaceDark border border-white/10 rounded-xl text-white focus:outline-none focus:border-brand-orange transition-colors">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="contactEmail" class="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">El. Paštas</label>
+                                    <input type="email" id="contactEmail" required placeholder="elpastas@imone.lt" class="w-full px-4 py-3 bg-brand-spaceDark border border-white/10 rounded-xl text-white focus:outline-none focus:border-brand-orange transition-colors">
+                                </div>
+                                <div>
+                                    <label for="contactPackage" class="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Dominantis paketas</label>
+                                    <select id="contactPackage" class="w-full px-4 py-3 bg-brand-spaceDark border border-white/10 rounded-xl text-white focus:outline-none focus:border-brand-orange transition-colors appearance-none">
+                                        <option value="nekeisti" disabled selected>Pasirinkite paramos lygį</option>
+                                        <option value="Parama projektui (12 000 Eur)">Parama projektui (12 000 Eur) — Basic</option>
+                                        <option value="Strateginis partneris (24 000 Eur)">Strateginis partneris (24 000 Eur) — Partner</option>
+                                        <option value="Kita partnerystė">Kita / Individualus bendradarbiavimas</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="contactMessage" class="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Pranešimas / Klausimas</label>
+                                <textarea id="contactMessage" rows="4" placeholder="Parašykite, kas jus domina..." class="w-full px-4 py-3 bg-brand-spaceDark border border-white/10 rounded-xl text-white focus:outline-none focus:border-brand-orange transition-colors"></textarea>
+                            </div>
+
+                            <div class="flex items-start">
+                                <input type="checkbox" id="contactConsent" required class="form-checkbox text-brand-orange focus:ring-brand-orange bg-brand-spaceDark border-white/15 h-4 w-4 rounded mt-1">
+                                <label for="contactConsent" class="ml-3 text-xs text-slate-400">Sutinku, kad pateikti duomenys būtų saugomi ir apdorojami siekiant susisiekti dėl partnerystės galimybių.</label>
+                            </div>
+
+                            <button type="submit" class="w-full py-4 rounded-xl bg-brand-orange hover:bg-brand-orangeDark text-white font-extrabold text-base transition-all duration-300 shadow-xl shadow-brand-orange/20">
+                                Siųsti pranešimą dėl partnerystės
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 12. FOOTER -->
+    <footer class="bg-brand-spaceDark border-t border-white/5 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6 border-b border-white/5 pb-8">
+                <!-- Logotipas -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 flex-shrink-0">
+                        <svg viewBox="0 0 500 500" class="w-full h-full">
+                            <circle cx="250" cy="250" r="230" fill="#f68b52" />
+                            <circle cx="250" cy="250" r="212" fill="none" stroke="white" stroke-width="12" />
+                            <circle cx="250" cy="250" r="196" fill="none" stroke="white" stroke-width="4" />
+                            <path d="M 250,110 C 278,180 288,240 288,310 L 212,310 C 212,240 222,180 250,110 Z" fill="white" />
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-display font-black text-sm tracking-wider text-white leading-none">ROCKET</span>
+                        <span class="font-display font-bold text-[10px] tracking-[0.22em] text-brand-orange leading-none mt-0.5">GENERATION</span>
+                    </div>
+                </div>
+
+                <!-- Socialiniai tinklai -->
+                <div class="flex items-center space-x-6">
+                    <a href="https://linkedin.com" target="_blank" class="text-slate-400 hover:text-brand-orange transition-colors" aria-label="LinkedIn">
+                        <i class="fa-brands fa-linkedin-in text-xl"></i>
+                    </a>
+                    <a href="https://facebook.com" target="_blank" class="text-slate-400 hover:text-brand-orange transition-colors" aria-label="Facebook">
+                        <i class="fa-brands fa-facebook-f text-xl"></i>
+                    </a>
+                    <a href="https://instagram.com" target="_blank" class="text-slate-400 hover:text-brand-orange transition-colors" aria-label="Instagram">
+                        <i class="fa-brands fa-instagram text-xl"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-8 text-xs text-slate-500">
+                <p>© 2026 WoW University. Visos teisės saugomos. Programa "Rocket Generation".</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="hover:underline">Privatumo politika</a>
+                    <a href="#" class="hover:underline">Slapukai</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERAKTYVIŲ FUNKCIJŲ LOGIKA -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Žvaigždėtas fonas
+            generateStars();
+
+            // Mobilaus meniu valdymas
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const menuIcon = document.getElementById('menuIcon');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                if (isHidden) {
+                    mobileMenu.classList.remove('hidden');
+                    menuIcon.setAttribute('d', 'M6 18L18 6M6 6l12 12');
+                } else {
+                    mobileMenu.classList.add('hidden');
+                    menuIcon.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
+                }
+            });
+
+            // Gyvas Impact Ženklelio Generatorius
+            const companyInput = document.getElementById('companyNameInput');
+            const badgeBasicRadio = document.querySelector('input[name="badgeLevel"][value="basic"]');
+            const badgePartnerRadio = document.querySelector('input[name="badgeLevel"][value="partner"]');
+            
+            const basicBadge = document.getElementById('basicBadge');
+            const partnerBadge = document.getElementById('partnerBadge');
+            
+            const badgeCompanyName = document.getElementById('badgeCompanyName');
+            const badgeCompanyNamePartner = document.getElementById('badgeCompanyNamePartner');
+
+            function updateBadge() {
+                const name = companyInput.value.toUpperCase() || 'JŪSŲ ĮMONĖ';
+                badgeCompanyName.textContent = name;
+                badgeCompanyNamePartner.textContent = name;
+
+                if (badgeBasicRadio.checked) {
+                    basicBadge.classList.remove('hidden');
+                    partnerBadge.classList.add('hidden');
+                } else {
+                    basicBadge.classList.add('hidden');
+                    partnerBadge.classList.remove('hidden');
+                }
+            }
+
+            companyInput.addEventListener('input', updateBadge);
+            badgeBasicRadio.addEventListener('change', updateBadge);
+            badgePartnerRadio.addEventListener('change', updateBadge);
+
+            // Susisiekimo formos submit valdymas
+            const contactForm = document.getElementById('contactForm');
+            const successState = document.getElementById('contactSuccessState');
+
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                // Simuliuojame siuntimą
+                successState.classList.remove('hidden');
+            });
+        });
+
+        // Paketo priskyrimas formos selektoriui iš paramos kortelių
+        function selectPackage(packageName) {
+            const selectEl = document.getElementById('contactPackage');
+            if (selectEl) {
+                selectEl.value = packageName;
+            }
+        }
+
+        // Susisiekimo formos atstatymas
+        function resetContactForm() {
+            const form = document.getElementById('contactForm');
+            const successState = document.getElementById('contactSuccessState');
+            if (form && successState) {
+                form.reset();
+                successState.classList.add('hidden');
+            }
+        }
+
+        // Paprasta funkcija sugeneruoti žvaigždes fone
+        function generateStars() {
+            const container = document.getElementById('starfield');
+            if (!container) return;
+            const count = 60;
+            for (let i = 0; i < count; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                const size = Math.random() * 2 + 1;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 100}%`;
+                star.style.animationDelay = `${Math.random() * 5}s`;
+                star.style.animationDuration = `${Math.random() * 3 + 2}s`;
+                container.appendChild(star);
+            }
+        }
+    </script>
+</body>
+</html>
